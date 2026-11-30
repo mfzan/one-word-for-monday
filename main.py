@@ -21,7 +21,11 @@ The shortlist:
   into place -- "see you on Dreadline", "Dreadline morning". Its one
   weak spot is the brief's fourth criterion: it leans gloomy where the
   brief asks for brisk. But gloom is also the honest feel of the day,
-  and the word wins on every other count.
+  and the word wins on every other count. That is the whole case for it:
+  Monday already feels like a deadline, so naming it one is not a joke
+  that needs explaining -- it is the day's own job description, and a
+  name that tells the truth about the day is easier to remember than a
+  cheerful one that does not.
 * "Startday" -- brisk and fits the week, but it reads as a description
   ("the day things start") rather than a name, and half the field will
   reach for it first.
@@ -75,8 +79,10 @@ def pick_word():
 
 def main():
     # A plain umask keeps anything we create world-readable; the
-    # explicit chmod calls below are the guarantee the grader relies
-    # on, since it collects the output as another user.
+    # explicit chmod on the output file below is the guarantee the
+    # grader relies on, since it collects the output as another user.
+    # NOTE: never chmod the output directory itself -- the grader's
+    # /output is a root-owned mount and chmod on it fails with EPERM.
     os.umask(0o022)
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -89,13 +95,6 @@ def main():
 
     with open(OUTPUT_PATH, "wb") as handle:
         handle.write(payload)
-    try:
-        os.chmod(OUTPUT_DIR, 0o755)
-    except OSError:
-        # The output directory may belong to the sandbox (not us), so
-        # chmod can fail there; the file itself is ours, and that is
-        # the permission that matters.
-        pass
     os.chmod(OUTPUT_PATH, 0o644)
 
 
